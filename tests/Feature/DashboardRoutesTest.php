@@ -1,0 +1,80 @@
+<?php
+
+test('dashboard page renders all required monitoring sections', function () {
+    $response = $this->get(route('dashboard'));
+
+    $response->assertSuccessful()
+        ->assertSee('Sistem Monitoring Inkubator Telur Bebek Berbasis IoT')
+        ->assertSee('Selamat Datang di Sistem Monitoring Inkubator Telur Bebek Berbasis IoT')
+        ->assertDontSee('DuckySense')
+        ->assertDontSee('ESP32 Connected')
+        ->assertDontSee('js-hero-conn-badge')
+        ->assertDontSee('Sedang Beroperasi')
+        ->assertDontSee('Data Simulasi')
+        ->assertDontSee('Perangkat Aktif')
+        ->assertDontSee('Node ESP32-DevKit')
+        ->assertSee('37.5°C')
+        ->assertSee('65%')
+        ->assertSee('12 ppm')
+        ->assertSee('NORMAL')
+        ->assertSee('Monitoring Suhu &amp; Kelembapan', false)
+        ->assertSee('Monitoring Gas Amonia')
+        ->assertSee('MQ-135')
+        ->assertSee('memerlukan proses kalibrasi')
+        ->assertSee('Grafik Riwayat Sensor')
+        ->assertSee('1 Jam')
+        ->assertSee('24 Jam')
+        ->assertSee('Status Perangkat IoT')
+        ->assertSee('DS-INC01-ESP32')
+        ->assertSee('Aktivitas Monitoring Terbaru')
+        ->assertSee('Lihat Semua Riwayat')
+        ->assertDontSee('Kondisi Inkubator')
+        ->assertDontSee('Notifikasi &amp; Peringatan Sensor', false)
+        ->assertDontSee('#monitoring-sensor')
+        ->assertDontSee('#grafik-sensor')
+        ->assertDontSee('Versi 1.0.0')
+        ->assertDontSee('ds-footer-version')
+        ->assertSee('&copy; 2026 Sistem Monitoring Inkubator Telur Bebek Berbasis IoT', false);
+});
+
+test('remaining supporting frontend routes render successfully', function (string $routeName, string $expectedTitle) {
+    $response = $this->get(route($routeName));
+
+    $response->assertSuccessful()
+        ->assertSee($expectedTitle)
+        ->assertSee('Sistem Monitoring')
+        ->assertDontSee('DuckySense')
+        ->assertDontSee('Kontrol Simulasi Preview');
+})->with([
+    'riwayat monitoring' => ['monitoring.riwayat', 'Riwayat Monitoring'],
+    'pengaturan' => ['pengaturan', 'Pengaturan'],
+]);
+
+test('removed sensor and grafik pages are not accessible', function (string $uri) {
+    $this->get($uri)->assertNotFound();
+})->with([
+    '/monitoring-sensor',
+    '/grafik-sensor',
+]);
+
+test('frontend css uses solid palette colors with zero gradients', function () {
+    $cssPath = public_path('css/dashboard.css');
+    $jsPath = public_path('js/dashboard.js');
+
+    expect(file_exists($cssPath))->toBeTrue()
+        ->and(file_exists($jsPath))->toBeTrue();
+
+    $css = file_get_contents($cssPath);
+
+    expect($css)
+        ->toContain('#BF7C52')
+        ->toContain('#D15102')
+        ->toContain('#C4835A')
+        ->toContain('#F07529')
+        ->toContain('#B35419')
+        ->toContain('#F5F5F5')
+        ->toContain('#252525')
+        ->not->toContain('linear-gradient')
+        ->not->toContain('radial-gradient')
+        ->not->toContain('conic-gradient');
+});
