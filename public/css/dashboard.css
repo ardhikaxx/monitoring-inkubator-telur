@@ -1,0 +1,951 @@
+/* ==========================================================================
+   Sistem Monitoring Inkubator Telur Bebek Berbasis IoT
+   Design System: Solid Terracotta-Orange Palette (Zero Gradients)
+   Mobile-First Responsive Stylesheet
+   ========================================================================== */
+
+:root {
+    --ds-terracotta: #BF7C52;
+    --ds-terracotta-soft: #C4835A;
+    --ds-orange-primary: #D15102;
+    --ds-orange-bright: #F07529;
+    --ds-brown-deep: #B35419;
+
+    --ds-bg-app: #F5F5F5;
+    --ds-bg-card: #FFFFFF;
+    --ds-bg-subtle: #FAFAFA;
+
+    --ds-text-main: #252525;
+    --ds-text-secondary: #555555;
+    --ds-text-muted: #737373;
+
+    --ds-border: #E8E8E8;
+    --ds-border-light: #F0F0F0;
+
+    --ds-green-bg: #E8F6ED;
+    --ds-green-text: #1B7A3D;
+    --ds-green-border: #BEE3CB;
+
+    --ds-warn-bg: #FFF1E6;
+    --ds-warn-text: #B35419;
+    --ds-warn-border: #F5CEB2;
+
+    --ds-red-bg: #FDECEC;
+    --ds-red-text: #B42318;
+    --ds-red-border: #F5C2C2;
+
+    --ds-sidebar-width: 240px;
+    --ds-sidebar-compact: 76px;
+    --ds-navbar-height: 70px;
+
+    --ds-radius-card: 18px;
+    --ds-radius-kpi: 16px;
+    --ds-radius-inner: 12px;
+    --ds-radius-pill: 999px;
+
+    --ds-shadow-card: 0 2px 10px rgba(37, 37, 37, 0.04);
+    --ds-shadow-hover: 0 6px 18px rgba(37, 37, 37, 0.07);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--ds-bg-app);
+    color: var(--ds-text-main);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+#monitoring-sensor,
+#grafik-sensor,
+#status-perangkat {
+    scroll-margin-top: 86px;
+}
+
+.ds-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.ds-xs-text {
+    font-size: 0.78rem;
+}
+
+/* --------------------------------------------------------------------------
+   App Shell (Mobile-First)
+   -------------------------------------------------------------------------- */
+.ds-app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--ds-bg-app);
+}
+
+.ds-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.ds-main-content {
+    flex: 1 0 auto;
+    padding: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar & Offcanvas (Solid Terracotta #BF7C52)
+   -------------------------------------------------------------------------- */
+.ds-sidebar {
+    background-color: var(--ds-terracotta);
+    color: #FFFFFF;
+    width: var(--ds-sidebar-compact);
+    flex: 0 0 var(--ds-sidebar-compact);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1020;
+    transition: width 0.22s ease, flex-basis 0.22s ease;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid var(--ds-brown-deep);
+}
+
+.ds-offcanvas {
+    background-color: var(--ds-terracotta);
+    color: #FFFFFF;
+    width: 268px !important;
+    max-width: 85vw;
+    border-right: 1px solid var(--ds-brown-deep);
+}
+
+.ds-sidebar-inner {
+    padding: 1.15rem 0.85rem;
+}
+
+.ds-brand {
+    padding-bottom: 1.15rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #D09876;
+    min-height: 54px;
+}
+
+.ds-brand-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-brand-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.ds-brand-sub {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #FFF4EC;
+    line-height: 1.25;
+    margin-top: 2px;
+}
+
+.ds-nav-list {
+    gap: 0.35rem;
+}
+
+.ds-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.72rem 0.85rem;
+    border-radius: var(--ds-radius-inner);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    white-space: nowrap;
+}
+
+.ds-nav-link:hover,
+.ds-nav-link:focus-visible {
+    background-color: var(--ds-terracotta-soft);
+    color: #FFFFFF;
+}
+
+.ds-nav-link.is-active {
+    background-color: var(--ds-orange-primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(37, 37, 37, 0.14);
+}
+
+.ds-nav-icon {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.ds-sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid #D09876;
+}
+
+.ds-logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.68rem 0.85rem;
+    border-radius: var(--ds-radius-inner);
+    background-color: #A54B16;
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    text-align: left;
+    transition: background-color 0.16s ease;
+}
+
+.ds-logout-btn:hover,
+.ds-logout-btn:focus-visible {
+    background-color: #8F3E0F;
+    color: #FFFFFF;
+}
+
+/* Tablet Compact Rail Defaults (768px - 991.98px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    body:not(.is-sidebar-expanded) .ds-sidebar .ds-brand-text,
+    body:not(.is-sidebar-expanded) .ds-sidebar .ds-nav-label {
+        display: none !important;
+    }
+
+    body:not(.is-sidebar-expanded) .ds-sidebar .ds-brand {
+        justify-content: center !important;
+    }
+
+    body:not(.is-sidebar-expanded) .ds-sidebar .ds-nav-link,
+    body:not(.is-sidebar-expanded) .ds-sidebar .ds-logout-btn {
+        justify-content: center;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    body.is-sidebar-expanded .ds-sidebar {
+        width: var(--ds-sidebar-width);
+        flex-basis: var(--ds-sidebar-width);
+    }
+}
+
+/* Desktop Sidebar Defaults (>= 992px) */
+@media (min-width: 992px) {
+    .ds-sidebar {
+        width: var(--ds-sidebar-width);
+        flex-basis: var(--ds-sidebar-width);
+    }
+
+    body.is-sidebar-collapsed .ds-sidebar {
+        width: var(--ds-sidebar-compact);
+        flex-basis: var(--ds-sidebar-compact);
+    }
+
+    body.is-sidebar-collapsed .ds-sidebar .ds-brand-text,
+    body.is-sidebar-collapsed .ds-sidebar .ds-nav-label {
+        display: none !important;
+    }
+
+    body.is-sidebar-collapsed .ds-sidebar .ds-brand {
+        justify-content: center !important;
+    }
+
+    body.is-sidebar-collapsed .ds-sidebar .ds-nav-link,
+    body.is-sidebar-collapsed .ds-sidebar .ds-logout-btn {
+        justify-content: center;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .ds-main-content {
+        padding: 1.5rem 1.75rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Top Navbar (White, 70px, Thin Border)
+   -------------------------------------------------------------------------- */
+.ds-navbar {
+    background-color: var(--ds-bg-card);
+    height: var(--ds-navbar-height);
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--ds-border);
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+}
+
+@media (min-width: 992px) {
+    .ds-navbar {
+        padding: 0 1.75rem;
+    }
+}
+
+.ds-page-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ds-text-main);
+    letter-spacing: -0.015em;
+}
+
+@media (min-width: 768px) {
+    .ds-page-title {
+        font-size: 1.22rem;
+    }
+}
+
+.ds-icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: var(--ds-bg-subtle);
+    border: 1px solid var(--ds-border);
+    color: var(--ds-text-main);
+}
+
+.ds-icon-btn:hover {
+    background-color: #EFEFEF;
+    color: var(--ds-orange-primary);
+}
+
+.ds-last-update {
+    padding-right: 0.25rem;
+}
+
+.ds-update-caption {
+    font-size: 0.7rem;
+    color: var(--ds-text-muted);
+    margin-bottom: 2px;
+}
+
+.ds-update-time {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ds-text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.ds-profile-btn {
+    padding: 0.28rem 0.55rem 0.28rem 0.32rem;
+    border-radius: var(--ds-radius-pill);
+    border: 1px solid var(--ds-border);
+    background-color: var(--ds-bg-card);
+    color: var(--ds-text-main);
+}
+
+.ds-profile-btn:hover {
+    background-color: var(--ds-bg-subtle);
+}
+
+.ds-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--ds-terracotta);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.ds-profile-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ds-dropdown-menu {
+    border-radius: 14px;
+    border: 1px solid var(--ds-border);
+    box-shadow: 0 8px 24px rgba(37, 37, 37, 0.08);
+    padding: 0.35rem 0;
+    min-width: 230px;
+}
+
+.ds-dropdown-menu .dropdown-item {
+    font-size: 0.86rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Hero / Welcome Header Card
+   -------------------------------------------------------------------------- */
+.ds-hero-card {
+    background-color: var(--ds-bg-card);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-card);
+    box-shadow: var(--ds-shadow-card);
+    padding: 1.15rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .ds-hero-card {
+        padding: 1.35rem 1.5rem;
+    }
+}
+
+.ds-hero-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--ds-text-main);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+}
+
+@media (min-width: 768px) {
+    .ds-hero-title {
+        font-size: 1.38rem;
+    }
+}
+
+.ds-hero-desc {
+    font-size: 0.9rem;
+    color: var(--ds-text-secondary);
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4 Primary KPI Stat Cards (Solid Palette Colors)
+   -------------------------------------------------------------------------- */
+.ds-kpi-card {
+    border-radius: var(--ds-radius-kpi);
+    padding: 1.25rem;
+    color: #FFFFFF;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--ds-shadow-card);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ds-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ds-shadow-hover);
+}
+
+.ds-kpi-card--temp {
+    background-color: var(--ds-orange-primary);
+}
+
+.ds-kpi-card--humidity {
+    background-color: var(--ds-orange-bright);
+}
+
+.ds-kpi-card--ammonia {
+    background-color: var(--ds-terracotta-soft);
+}
+
+.ds-kpi-card--status {
+    background-color: var(--ds-brown-deep);
+}
+
+.ds-kpi-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.28rem;
+    flex-shrink: 0;
+}
+
+.ds-kpi-card--temp .ds-kpi-icon-box { color: var(--ds-orange-primary); }
+.ds-kpi-card--humidity .ds-kpi-icon-box { color: var(--ds-orange-bright); }
+.ds-kpi-card--ammonia .ds-kpi-icon-box { color: var(--ds-terracotta); }
+.ds-kpi-card--status .ds-kpi-icon-box { color: var(--ds-brown-deep); }
+
+.ds-kpi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: #FFFFFF;
+    color: var(--ds-text-main);
+    border-radius: var(--ds-radius-pill);
+    padding: 0.24rem 0.65rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ds-kpi-pill.is-good {
+    color: var(--ds-green-text);
+}
+
+.ds-kpi-pill.is-warn {
+    color: var(--ds-orange-primary);
+}
+
+.ds-kpi-pill.is-danger {
+    color: var(--ds-red-text);
+}
+
+.ds-kpi-value {
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin-top: 0.9rem;
+    margin-bottom: 0.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1200px) {
+    .ds-kpi-value {
+        font-size: 2.1rem;
+    }
+}
+
+.ds-kpi-value--status {
+    font-size: 1.65rem;
+    letter-spacing: 0.01em;
+}
+
+.ds-kpi-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.ds-kpi-sub {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #FFF3EB;
+    margin-top: 0.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   White Monitoring Panels (Gauge, Chart, Table, IoT Status, Alerts)
+   -------------------------------------------------------------------------- */
+.ds-panel {
+    background-color: var(--ds-bg-card);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-card);
+    box-shadow: var(--ds-shadow-card);
+    padding: 1.25rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .ds-panel {
+        padding: 1.4rem 1.5rem;
+    }
+}
+
+.ds-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+}
+
+.ds-panel-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.ds-panel-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--ds-warn-bg);
+    color: var(--ds-orange-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.ds-panel-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--ds-text-main);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.ds-panel-subtitle {
+    font-size: 0.81rem;
+    color: var(--ds-text-muted);
+    margin: 0.15rem 0 0 0;
+}
+
+.ds-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--ds-radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--ds-bg-subtle);
+    color: var(--ds-text-secondary);
+    border: 1px solid var(--ds-border);
+    white-space: nowrap;
+}
+
+.ds-chip--orange {
+    background-color: var(--ds-warn-bg);
+    color: var(--ds-orange-primary);
+    border-color: var(--ds-warn-border);
+}
+
+/* --------------------------------------------------------------------------
+   Gauge Charts (Half-Circle Industrial Telemetry)
+   -------------------------------------------------------------------------- */
+.ds-gauge-box {
+    background-color: var(--ds-bg-subtle);
+    border: 1px solid var(--ds-border-light);
+    border-radius: 14px;
+    padding: 1rem 0.9rem 1.05rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ds-gauge-canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 245px;
+    height: 138px;
+    margin: 0 auto;
+}
+
+.ds-gauge-center {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.ds-gauge-reading {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--ds-text-main);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ds-gauge-unit {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ds-text-muted);
+    margin-left: 2px;
+}
+
+.ds-gauge-scale {
+    display: flex;
+    justify-content: space-between;
+    max-width: 238px;
+    margin: 0.15rem auto 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ds-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.ds-gauge-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ds-text-main);
+    margin-bottom: 0.25rem;
+}
+
+.ds-gauge-target {
+    font-size: 0.77rem;
+    color: var(--ds-text-muted);
+    margin-bottom: 0.55rem;
+}
+
+.ds-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: var(--ds-radius-pill);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.ds-status-pill--normal {
+    background-color: var(--ds-green-bg);
+    color: var(--ds-green-text);
+    border: 1px solid var(--ds-green-border);
+}
+
+.ds-status-pill--warning {
+    background-color: var(--ds-warn-bg);
+    color: var(--ds-warn-text);
+    border: 1px solid var(--ds-warn-border);
+}
+
+.ds-status-pill--critical {
+    background-color: var(--ds-red-bg);
+    color: var(--ds-red-text);
+    border: 1px solid var(--ds-red-border);
+}
+
+.ds-mq-note {
+    margin-top: 0.95rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 12px;
+    background-color: #FAF7F4;
+    border: 1px solid #EFE2D8;
+    font-size: 0.78rem;
+    color: var(--ds-text-secondary);
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Time-Series Chart Panel
+   -------------------------------------------------------------------------- */
+.ds-period-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    background-color: var(--ds-bg-subtle);
+    border: 1px solid var(--ds-border);
+    padding: 0.25rem;
+    border-radius: 12px;
+}
+
+.ds-period-btn {
+    border: none;
+    background-color: transparent;
+    color: var(--ds-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.38rem 0.82rem;
+    border-radius: 9px;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    cursor: pointer;
+}
+
+.ds-period-btn:hover {
+    background-color: #EFEFEF;
+    color: var(--ds-text-main);
+}
+
+.ds-period-btn.is-active {
+    background-color: var(--ds-orange-primary);
+    color: #FFFFFF;
+}
+
+.ds-subchart-card {
+    background-color: var(--ds-bg-subtle);
+    border: 1px solid var(--ds-border-light);
+    border-radius: 14px;
+    padding: 1rem;
+    height: 100%;
+}
+
+.ds-subchart-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ds-text-main);
+    margin-bottom: 0.75rem;
+}
+
+.ds-chart-container {
+    position: relative;
+    width: 100%;
+    height: 255px;
+}
+
+@media (min-width: 768px) {
+    .ds-chart-container {
+        height: 275px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Monitoring Activity Table & Mobile Cards
+   -------------------------------------------------------------------------- */
+.ds-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.ds-table thead th {
+    background-color: var(--ds-bg-subtle);
+    color: var(--ds-text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--ds-border);
+    padding: 0.78rem 0.85rem;
+    white-space: nowrap;
+}
+
+.ds-table tbody td {
+    padding: 0.82rem 0.85rem;
+    font-size: 0.88rem;
+    color: var(--ds-text-main);
+    border-bottom: 1px solid var(--ds-border-light);
+}
+
+.ds-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ds-table tbody tr:hover {
+    background-color: #FCF9F7;
+}
+
+.ds-mobile-log-card {
+    background-color: var(--ds-bg-subtle);
+    border: 1px solid var(--ds-border-light);
+    border-radius: 12px;
+    padding: 0.85rem 0.95rem;
+}
+
+.ds-btn-outline-terracotta {
+    background-color: #FFFFFF;
+    color: var(--ds-orange-primary);
+    border: 1px solid var(--ds-orange-primary);
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.45rem 0.95rem;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ds-btn-outline-terracotta:hover {
+    background-color: var(--ds-orange-primary);
+    color: #FFFFFF;
+}
+
+.ds-btn-primary-orange {
+    background-color: var(--ds-orange-primary);
+    color: #FFFFFF;
+    border: 1px solid var(--ds-orange-primary);
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.16s ease;
+}
+
+.ds-btn-primary-orange:hover {
+    background-color: var(--ds-brown-deep);
+    border-color: var(--ds-brown-deep);
+    color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   IoT Device Status & Incubator Condition Summary
+   -------------------------------------------------------------------------- */
+.ds-device-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid var(--ds-border-light);
+}
+
+.ds-device-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ds-device-label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--ds-text-secondary);
+}
+
+.ds-device-value {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ds-text-main);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ds-signal-bar {
+    width: 82px;
+    height: 8px;
+    border-radius: var(--ds-radius-pill);
+    background-color: #E5E5E5;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.ds-signal-fill {
+    height: 100%;
+    background-color: var(--ds-orange-primary);
+    border-radius: var(--ds-radius-pill);
+    transition: width 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.ds-footer {
+    background-color: var(--ds-bg-card);
+    border-top: 1px solid var(--ds-border);
+    padding: 0.85rem 1rem;
+    color: var(--ds-text-muted);
+    font-size: 0.8rem;
+}
+
+@media (min-width: 992px) {
+    .ds-footer {
+        padding: 0.85rem 1.75rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & Focus Rings
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--ds-orange-primary);
+    outline-offset: 2px;
+}
