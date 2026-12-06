@@ -8,7 +8,7 @@
 <div class="d-flex flex-column gap-3 gap-lg-4">
     <!-- 1. Welcome Header -->
     <section class="ds-hero-card" aria-label="Informasi Inkubator">
-        <h2 class="ds-hero-title mb-1">Selamat Datang di Sistem Monitoring Inkubator Telur Bebek Berbasis IoT</h2>
+        <h2 class="ds-hero-title mb-1">Sistem Monitoring Inkubator Telur Bebek Berbasis IoT</h2>
         <p class="ds-hero-desc">
             Pantau kondisi suhu, kelembapan, dan kualitas udara inkubator telur bebek secara real-time.
         </p>
