@@ -1,26 +1,3 @@
-@php
-    $navItems = [
-        [
-            'href' => route('dashboard'),
-            'active' => request()->routeIs('dashboard'),
-            'label' => 'Dashboard',
-            'icon' => 'bi-grid-1x2-fill',
-        ],
-        [
-            'href' => route('monitoring.riwayat'),
-            'active' => request()->routeIs('monitoring.riwayat'),
-            'label' => 'Riwayat Monitoring',
-            'icon' => 'bi-clock-history',
-        ],
-        [
-            'href' => route('pengaturan'),
-            'active' => request()->routeIs('pengaturan'),
-            'label' => 'Pengaturan',
-            'icon' => 'bi-gear',
-        ],
-    ];
-@endphp
-
 <div class="ds-sidebar-inner d-flex flex-column h-100">
     <!-- Brand Identity -->
     <div class="ds-brand d-flex align-items-center justify-content-between">
@@ -38,10 +15,6 @@
                 <span class="ds-brand-sub d-block">Inkubator Telur Bebek Berbasis IoT</span>
             </div>
         </a>
-
-        @if (! empty($isOffcanvas))
-            <button type="button" class="btn-close btn-close-white ds-offcanvas-close" data-bs-dismiss="offcanvas" aria-label="Tutup Menu"></button>
-        @endif
     </div>
 
     <!-- Navigation Menu -->
