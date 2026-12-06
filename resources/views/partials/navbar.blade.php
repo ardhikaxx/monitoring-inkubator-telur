@@ -35,12 +35,12 @@
                 <span class="ds-avatar" aria-hidden="true">
                     <i class="bi bi-person-fill"></i>
                 </span>
-                <span class="d-none d-lg-inline ds-profile-name">Operator</span>
+                <span class="d-none d-lg-inline ds-profile-name text-truncate" style="max-width: 170px;">{{ auth()->user()?->nama_lengkap ?? 'Operator' }}</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end ds-dropdown-menu" aria-labelledby="userProfileDropdown">
                 <li class="px-3 py-2 border-bottom">
-                    <div class="fw-semibold text-dark small">Peternak Bebek #01</div>
-                    <div class="text-muted ds-xs-text">Mode Preview Front-End</div>
+                    <div class="fw-semibold text-dark small">{{ auth()->user()?->nama_lengkap ?? 'Administrator' }}</div>
+                    <div class="text-muted ds-xs-text">Sesi Aktif Terautentikasi</div>
                 </li>
                 <li>
                     <a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('dashboard') }}#status-perangkat">
