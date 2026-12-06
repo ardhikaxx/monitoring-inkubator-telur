@@ -21,7 +21,9 @@
 
     @stack('styles')
 </head>
-<body class="ds-body" data-page="@yield('page-id', 'dashboard')">
+<body class="ds-body"
+      data-page="@yield('page-id', 'dashboard')"
+      data-login-success="{{ session('login_success') }}">
     <div class="ds-app-shell">
         @include('partials.sidebar')
 
@@ -37,6 +39,10 @@
             @include('partials.footer')
         </div>
     </div>
+
+    <form id="logoutForm" method="POST" action="{{ route('logout') }}" class="d-none">
+        @csrf
+    </form>
 
     <!-- Bootstrap 5.3 Bundle JS via CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
