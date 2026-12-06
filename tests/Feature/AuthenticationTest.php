@@ -50,6 +50,8 @@ test('login page renders expected system identity and four pin inputs', function
         ->assertSee('Sistem Monitoring')
         ->assertSee('Inkubator Telur Bebek Berbasis IoT')
         ->assertDontSee('DuckySense')
+        ->assertDontSee('Pemantauan Suhu, Kelembapan')
+        ->assertDontSee('Akses Dashboard Terlindungi PIN 4 Digit')
         ->assertSee('Selamat Datang Kembali')
         ->assertSee('Nama Lengkap')
         ->assertSee('Masukkan nama lengkap Anda')
