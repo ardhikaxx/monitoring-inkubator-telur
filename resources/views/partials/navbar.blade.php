@@ -1,15 +1,5 @@
 <header class="ds-navbar d-flex align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
-        <!-- Mobile Offcanvas Hamburger Trigger -->
-        <button class="btn ds-icon-btn d-md-none"
-                type="button"
-                data-bs-toggle="offcanvas"
-                data-bs-target="#mobileSidebarOffcanvas"
-                aria-controls="mobileSidebarOffcanvas"
-                aria-label="Buka menu navigasi">
-            <i class="bi bi-list fs-4" aria-hidden="true"></i>
-        </button>
-
         <!-- Tablet / Desktop Collapse Toggle -->
         <button class="btn ds-icon-btn d-none d-md-inline-flex"
                 type="button"
@@ -63,12 +53,6 @@
                         <i class="bi bi-sliders text-muted" aria-hidden="true"></i>
                         <span>Pengaturan Ambang Batas</span>
                     </a>
-                </li>
-                <li>
-                    <button type="button" class="dropdown-item d-flex align-items-center gap-2 js-toggle-simulation">
-                        <i class="bi bi-pause-circle text-muted js-sim-toggle-icon" aria-hidden="true"></i>
-                        <span class="js-sim-toggle-text">Jeda Simulasi Live</span>
-                    </button>
                 </li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
