@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Sistem Monitoring Inkubator Telur Bebek Berbasis IoT
+   Authentication Page Stylesheet
+   Solid Terracotta-Orange Palette (Zero Gradients, Mobile-First)
+   ========================================================================== */
+
+:root {
+    --ds-terracotta: #BF7C52;
+    --ds-terracotta-soft: #C4835A;
+    --ds-orange-primary: #D15102;
+    --ds-orange-bright: #F07529;
+    --ds-brown-deep: #B35419;
+
+    --ds-bg-page: #F5F5F5;
+    --ds-bg-card: #FFFFFF;
+    --ds-bg-subtle: #FAFAFA;
+
+    --ds-text-main: #252525;
+    --ds-text-secondary: #555555;
+    --ds-text-muted: #737373;
+
+    --ds-border: #E5E5E5;
+    --ds-green-bg: #E8F6ED;
+    --ds-green-text: #1B7A3D;
+    --ds-green-border: #BEE3CB;
+
+    --ds-red-bg: #FDECEC;
+    --ds-red-text: #B42318;
+    --ds-red-border: #F5C2C2;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--ds-bg-page);
+    color: var(--ds-text-main);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ds-auth-xs {
+    font-size: 0.78rem;
+}
+
+/* --------------------------------------------------------------------------
+   Main Wrapper & Card Container
+   -------------------------------------------------------------------------- */
+.ds-auth-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .ds-auth-wrapper {
+        padding: 2rem;
+    }
+}
+
+.ds-auth-card {
+    width: 100%;
+    max-width: 960px;
+    background-color: var(--ds-bg-card);
+    border: 1px solid var(--ds-border);
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(37, 37, 37, 0.06);
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Left Brand & Visual Panel (Solid Terracotta #BF7C52)
+   -------------------------------------------------------------------------- */
+.ds-auth-brand-panel {
+    background-color: var(--ds-terracotta);
+    color: #FFFFFF;
+    padding: 2.5rem;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ds-auth-brand-inner {
+    width: 100%;
+}
+
+.ds-auth-brand-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.ds-auth-brand-tagline {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #FFF4EC;
+    margin-top: 2px;
+}
+
+.ds-auth-illustration {
+    max-width: 310px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ds-auth-brand-desc {
+    font-size: 0.92rem;
+    color: #FFF6F0;
+    line-height: 1.55;
+}
+
+.ds-auth-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background-color: var(--ds-brown-deep);
+    color: #FFFFFF;
+    padding: 0.62rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Right Login Form Panel
+   -------------------------------------------------------------------------- */
+.ds-auth-form-panel {
+    padding: 1.65rem 1.35rem;
+    background-color: var(--ds-bg-card);
+}
+
+@media (min-width: 576px) {
+    .ds-auth-form-panel {
+        padding: 2.25rem 2.25rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .ds-auth-form-panel {
+        padding: 2.75rem 2.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+.ds-auth-mobile-brand {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-auth-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--ds-text-main);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.ds-auth-subtitle {
+    font-size: 0.88rem;
+    color: var(--ds-text-secondary);
+    margin-bottom: 0;
+}
+
+.ds-auth-alert {
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.72rem 0.9rem;
+    border-width: 1px;
+}
+
+.ds-auth-alert--success {
+    background-color: var(--ds-green-bg);
+    color: var(--ds-green-text);
+    border-color: var(--ds-green-border);
+}
+
+.ds-auth-alert--error {
+    background-color: var(--ds-red-bg);
+    color: var(--ds-red-text);
+    border-color: var(--ds-red-border);
+}
+
+/* --------------------------------------------------------------------------
+   Form Inputs & 4-Digit PIN Boxes
+   -------------------------------------------------------------------------- */
+.ds-auth-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ds-text-main);
+}
+
+.ds-auth-input-group {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--ds-border);
+    background-color: var(--ds-bg-subtle);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.ds-auth-input-group:focus-within {
+    border-color: var(--ds-orange-primary);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(209, 81, 2, 0.14);
+}
+
+.ds-auth-input-group.is-invalid {
+    border-color: #DC2626;
+}
+
+.ds-auth-input-icon {
+    border: none;
+    background-color: transparent;
+    color: var(--ds-text-muted);
+    padding-left: 0.9rem;
+    padding-right: 0.45rem;
+    font-size: 1.05rem;
+}
+
+.ds-auth-input {
+    border: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    min-height: 48px;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--ds-text-main);
+    padding-left: 0.4rem;
+}
+
+.ds-auth-input::placeholder {
+    color: #9A9A9A;
+}
+
+.ds-pin-toggle-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ds-orange-primary);
+}
+
+.ds-pin-toggle-btn:hover {
+    color: var(--ds-brown-deep);
+}
+
+.ds-pin-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+@media (min-width: 576px) {
+    .ds-pin-grid {
+        gap: 0.85rem;
+    }
+}
+
+.ds-pin-digit {
+    height: 56px;
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 800;
+    border-radius: 14px;
+    border: 1.5px solid var(--ds-border);
+    background-color: var(--ds-bg-subtle);
+    color: var(--ds-text-main);
+    font-variant-numeric: tabular-nums;
+    padding: 0;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.ds-pin-digit:focus {
+    border-color: var(--ds-orange-primary);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(209, 81, 2, 0.16);
+    outline: none;
+}
+
+.ds-pin-digit.is-filled {
+    border-color: var(--ds-terracotta);
+    background-color: #FFFFFF;
+}
+
+.ds-pin-digit.is-invalid {
+    border-color: #DC2626;
+    background-color: #FFF9F9;
+}
+
+.ds-field-error {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ds-red-text);
+    margin-top: 0.42rem;
+}
+
+/* --------------------------------------------------------------------------
+   Primary Submit Button
+   -------------------------------------------------------------------------- */
+.ds-auth-submit-btn {
+    min-height: 50px;
+    border-radius: 12px;
+    background-color: var(--ds-orange-primary);
+    border: 1px solid var(--ds-orange-primary);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ds-auth-submit-btn:hover,
+.ds-auth-submit-btn:focus-visible {
+    background-color: var(--ds-brown-deep);
+    border-color: var(--ds-brown-deep);
+    color: #FFFFFF;
+}
+
+.ds-auth-submit-btn:disabled {
+    background-color: var(--ds-terracotta-soft);
+    border-color: var(--ds-terracotta-soft);
+    color: #FFFFFF;
+    opacity: 0.92;
+}
