@@ -5,7 +5,7 @@ test('dashboard page renders all required monitoring sections', function () {
 
     $response->assertSuccessful()
         ->assertSee('Sistem Monitoring Inkubator Telur Bebek Berbasis IoT')
-        ->assertSee('Selamat Datang di Sistem Monitoring Inkubator Telur Bebek Berbasis IoT')
+        ->assertDontSee('Selamat Datang di')
         ->assertDontSee('DuckySense')
         ->assertDontSee('ESP32 Connected')
         ->assertDontSee('js-hero-conn-badge')
@@ -19,8 +19,9 @@ test('dashboard page renders all required monitoring sections', function () {
         ->assertSee('NORMAL')
         ->assertSee('Monitoring Suhu &amp; Kelembapan', false)
         ->assertSee('Monitoring Gas Amonia')
-        ->assertSee('MQ-135')
-        ->assertSee('memerlukan proses kalibrasi')
+        ->assertDontSee('Sensor Iklim')
+        ->assertDontSee('<span>MQ-135</span>', false)
+        ->assertDontSee('memerlukan proses kalibrasi')
         ->assertSee('Grafik Riwayat Sensor')
         ->assertSee('1 Jam')
         ->assertSee('24 Jam')
@@ -32,6 +33,9 @@ test('dashboard page renders all required monitoring sections', function () {
         ->assertDontSee('Notifikasi &amp; Peringatan Sensor', false)
         ->assertDontSee('#monitoring-sensor')
         ->assertDontSee('#grafik-sensor')
+        ->assertDontSee('mobileSidebarOffcanvas')
+        ->assertSee('ds-mobile-capsule-nav')
+        ->assertDontSee('Jeda Simulasi Live')
         ->assertDontSee('Versi 1.0.0')
         ->assertDontSee('ds-footer-version')
         ->assertSee('&copy; 2026 Sistem Monitoring Inkubator Telur Bebek Berbasis IoT', false);
@@ -49,6 +53,14 @@ test('remaining supporting frontend routes render successfully', function (strin
     'riwayat monitoring' => ['monitoring.riwayat', 'Riwayat Monitoring'],
     'pengaturan' => ['pengaturan', 'Pengaturan'],
 ]);
+
+test('history page includes numeric pagination container', function () {
+    $this->get(route('monitoring.riwayat'))
+        ->assertSuccessful()
+        ->assertDontSee('Data Simulasi')
+        ->assertSee('historyPaginationList')
+        ->assertSee('historyPaginationInfo');
+});
 
 test('removed sensor and grafik pages are not accessible', function (string $uri) {
     $this->get($uri)->assertNotFound();
