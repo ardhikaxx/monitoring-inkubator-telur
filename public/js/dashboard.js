@@ -1020,29 +1020,25 @@
         // Logout Trigger
         document.querySelectorAll('.js-logout-trigger').forEach((btn) => {
             btn.addEventListener('click', () => {
+                const logoutForm = document.getElementById('logoutForm');
                 if (typeof Swal === 'undefined') {
+                    if (logoutForm) {
+                        logoutForm.submit();
+                    }
                     return;
                 }
                 Swal.fire({
                     icon: 'question',
-                    title: 'Keluar dari Sistem?',
-                    text: 'Ini adalah mode preview front-end. Mengakhiri sesi akan memuat ulang halaman dashboard.',
+                    title: 'Konfirmasi Logout',
+                    text: 'Apakah Anda yakin ingin keluar dari sistem?',
                     showCancelButton: true,
-                    confirmButtonText: 'Ya, Logout',
+                    confirmButtonText: 'Ya, Keluar',
                     cancelButtonText: 'Batal',
                     confirmButtonColor: '#D15102',
                     cancelButtonColor: '#6c757d'
                 }).then((result) => {
-                    if (result.isConfirmed) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Sesi Preview Selesai',
-                            text: 'Anda akan diarahkan kembali ke halaman utama.',
-                            timer: 1400,
-                            showConfirmButton: false
-                        }).then(() => {
-                            window.location.href = '/';
-                        });
+                    if (result.isConfirmed && logoutForm) {
+                        logoutForm.submit();
                     }
                 });
             });
@@ -1053,6 +1049,18 @@
        Bootstrap Initialization
        ---------------------------------------------------------------------- */
     document.addEventListener('DOMContentLoaded', () => {
+        const loginSuccessMsg = document.body.getAttribute('data-login-success');
+        if (loginSuccessMsg && typeof Swal !== 'undefined') {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: loginSuccessMsg,
+                showConfirmButton: false,
+                timer: 2600
+            });
+        }
+
         initSidebarToggle();
         initGauges();
         initHistoryCharts();
