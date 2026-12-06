@@ -76,31 +76,38 @@
 
     function buildInitialLogs() {
         const now = new Date();
-        const presets = [
-            { minsAgo: 0, temp: 37.5, hum: 65, amm: 12, status: 'Normal' },
-            { minsAgo: 5, temp: 37.6, hum: 64, amm: 13, status: 'Normal' },
-            { minsAgo: 10, temp: 37.4, hum: 66, amm: 11, status: 'Normal' },
-            { minsAgo: 15, temp: 38.2, hum: 63, amm: 14, status: 'Peringatan' },
-            { minsAgo: 20, temp: 37.7, hum: 64, amm: 12, status: 'Normal' },
-            { minsAgo: 25, temp: 37.3, hum: 53, amm: 16, status: 'Tidak Stabil' },
-            { minsAgo: 30, temp: 37.5, hum: 61, amm: 15, status: 'Normal' },
-            { minsAgo: 35, temp: 37.6, hum: 65, amm: 13, status: 'Normal' },
-            { minsAgo: 40, temp: 37.4, hum: 66, amm: 26, status: 'Peringatan' },
-            { minsAgo: 45, temp: 37.5, hum: 64, amm: 18, status: 'Normal' },
-            { minsAgo: 50, temp: 37.2, hum: 63, amm: 14, status: 'Normal' },
-            { minsAgo: 55, temp: 37.4, hum: 65, amm: 12, status: 'Normal' }
+        const pattern = [
+            { temp: 37.5, hum: 65, amm: 12, status: 'Normal' },
+            { temp: 37.6, hum: 64, amm: 13, status: 'Normal' },
+            { temp: 37.4, hum: 66, amm: 11, status: 'Normal' },
+            { temp: 38.2, hum: 63, amm: 14, status: 'Peringatan' },
+            { temp: 37.7, hum: 64, amm: 12, status: 'Normal' },
+            { temp: 37.3, hum: 53, amm: 16, status: 'Tidak Stabil' },
+            { temp: 37.5, hum: 61, amm: 15, status: 'Normal' },
+            { temp: 37.6, hum: 65, amm: 13, status: 'Normal' },
+            { temp: 37.4, hum: 66, amm: 26, status: 'Peringatan' },
+            { temp: 37.5, hum: 64, amm: 18, status: 'Normal' },
+            { temp: 37.2, hum: 63, amm: 14, status: 'Normal' },
+            { temp: 37.4, hum: 65, amm: 12, status: 'Normal' },
+            { temp: 37.8, hum: 66, amm: 13, status: 'Normal' },
+            { temp: 38.3, hum: 62, amm: 15, status: 'Peringatan' },
+            { temp: 37.5, hum: 65, amm: 11, status: 'Normal' },
+            { temp: 37.6, hum: 67, amm: 12, status: 'Normal' }
         ];
 
-        return presets.map((item) => {
-            const t = new Date(now.getTime() - item.minsAgo * 60000);
-            return {
+        const logs = [];
+        for (let i = 0; i < 32; i++) {
+            const item = pattern[i % pattern.length];
+            const t = new Date(now.getTime() - (i * 5) * 60000);
+            logs.push({
                 time: formatDateTime(t),
                 temp: item.temp,
                 hum: item.hum,
                 amm: item.amm,
                 status: item.status
-            };
-        });
+            });
+        }
+        return logs;
     }
 
     function buildSeriesForPeriod(period) {
@@ -152,6 +159,8 @@
         scenario: 'normal',
         simulationRunning: true,
         activePeriod: '1h',
+        historyPage: 1,
+        historyPerPage: 15,
         seriesByPeriod: {
             '1h': buildSeriesForPeriod('1h'),
             '6h': buildSeriesForPeriod('6h'),
@@ -294,7 +303,12 @@
                 circumference: 180,
                 cutout: '76%',
                 animation: {
-                    duration: 500
+                    duration: 400
+                },
+                transitions: {
+                    resize: {
+                        animation: { duration: 0 }
+                    }
                 },
                 plugins: {
                     legend: { display: false },
@@ -378,7 +392,10 @@
                             align: 'start',
                             labels: {
                                 usePointStyle: true,
-                                boxWidth: 8,
+                                pointStyle: 'circle',
+                                boxWidth: 6,
+                                boxHeight: 6,
+                                pointStyleWidth: 12,
                                 padding: 14,
                                 font: { family: "'Plus Jakarta Sans', sans-serif", size: 12, weight: '600' },
                                 color: '#252525'
@@ -470,7 +487,10 @@
                             align: 'start',
                             labels: {
                                 usePointStyle: true,
-                                boxWidth: 8,
+                                pointStyle: 'circle',
+                                boxWidth: 6,
+                                boxHeight: 6,
+                                pointStyleWidth: 12,
                                 padding: 14,
                                 font: { family: "'Plus Jakarta Sans', sans-serif", size: 12, weight: '600' },
                                 color: '#252525'
@@ -622,6 +642,84 @@
         return '<span class="ds-status-pill ds-status-pill--critical">Tidak Stabil</span>';
     }
 
+    function buildLogTableRowsHtml(rows) {
+        return rows.map((row) => `
+            <tr>
+                <td class="ds-tabular fw-medium">${row.time}</td>
+                <td class="ds-tabular fw-bold">${row.temp.toFixed(1)}°C</td>
+                <td class="ds-tabular">${row.hum}%</td>
+                <td class="ds-tabular">${row.amm} ppm</td>
+                <td>${getLogBadgeHtml(row.status)}</td>
+            </tr>
+        `).join('');
+    }
+
+    function buildLogMobileCardsHtml(rows) {
+        return rows.map((row) => `
+            <div class="ds-mobile-log-card">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <span class="ds-xs-text fw-semibold text-muted ds-tabular">${row.time}</span>
+                    ${getLogBadgeHtml(row.status)}
+                </div>
+                <div class="row g-2 text-center">
+                    <div class="col-4">
+                        <div class="ds-xs-text text-muted">Suhu</div>
+                        <div class="fw-bold ds-tabular">${row.temp.toFixed(1)}°C</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="ds-xs-text text-muted">Kelembapan</div>
+                        <div class="fw-bold ds-tabular">${row.hum}%</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="ds-xs-text text-muted">Amonia</div>
+                        <div class="fw-bold ds-tabular">${row.amm} ppm</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderHistoryPagination(totalItems, totalPages) {
+        const listEl = document.getElementById('historyPaginationList');
+        const infoEl = document.getElementById('historyPaginationInfo');
+
+        if (infoEl) {
+            if (totalItems === 0) {
+                infoEl.textContent = 'Tidak ada data yang cocok';
+            } else {
+                const start = ((state.historyPage - 1) * state.historyPerPage) + 1;
+                const end = Math.min(state.historyPage * state.historyPerPage, totalItems);
+                infoEl.textContent = `Menampilkan ${start}–${end} dari ${totalItems} data`;
+            }
+        }
+
+        if (!listEl) {
+            return;
+        }
+
+        if (totalPages <= 1) {
+            listEl.innerHTML = totalItems > 0
+                ? '<li class="page-item active"><button type="button" class="page-link" data-page="1" aria-current="page">1</button></li>'
+                : '';
+            return;
+        }
+
+        let html = '';
+        for (let p = 1; p <= totalPages; p++) {
+            const isActive = p === state.historyPage;
+            html += `
+                <li class="page-item ${isActive ? 'active' : ''}">
+                    <button type="button"
+                            class="page-link js-history-page-btn"
+                            data-page="${p}"
+                            ${isActive ? 'aria-current="page"' : ''}
+                            aria-label="Halaman ${p}">${p}</button>
+                </li>
+            `;
+        }
+        listEl.innerHTML = html;
+    }
+
     function renderLogs() {
         const recentBody = document.getElementById('recentLogsTableBody');
         const recentMobile = document.getElementById('recentLogsMobileList');
@@ -630,38 +728,8 @@
 
         if (recentBody && recentMobile) {
             const topRows = state.logs.slice(0, 5);
-            recentBody.innerHTML = topRows.map((row) => `
-                <tr>
-                    <td class="ds-tabular fw-medium">${row.time}</td>
-                    <td class="ds-tabular fw-bold">${row.temp.toFixed(1)}°C</td>
-                    <td class="ds-tabular">${row.hum}%</td>
-                    <td class="ds-tabular">${row.amm} ppm</td>
-                    <td>${getLogBadgeHtml(row.status)}</td>
-                </tr>
-            `).join('');
-
-            recentMobile.innerHTML = topRows.map((row) => `
-                <div class="ds-mobile-log-card">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                        <span class="ds-xs-text fw-semibold text-muted ds-tabular">${row.time}</span>
-                        ${getLogBadgeHtml(row.status)}
-                    </div>
-                    <div class="row g-2 text-center">
-                        <div class="col-4">
-                            <div class="ds-xs-text text-muted">Suhu</div>
-                            <div class="fw-bold ds-tabular">${row.temp.toFixed(1)}°C</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="ds-xs-text text-muted">Kelembapan</div>
-                            <div class="fw-bold ds-tabular">${row.hum}%</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="ds-xs-text text-muted">Amonia</div>
-                            <div class="fw-bold ds-tabular">${row.amm} ppm</div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+            recentBody.innerHTML = buildLogTableRowsHtml(topRows);
+            recentMobile.innerHTML = buildLogMobileCardsHtml(topRows);
         }
 
         if (fullBody && fullMobile) {
@@ -671,43 +739,27 @@
                 ? state.logs
                 : state.logs.filter((r) => r.status === filterVal);
 
+            const totalItems = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / state.historyPerPage));
+            state.historyPage = clamp(state.historyPage, 1, totalPages);
+
+            const startIdx = (state.historyPage - 1) * state.historyPerPage;
+            const pageRows = filtered.slice(startIdx, startIdx + state.historyPerPage);
+
             const countChip = document.getElementById('fullHistoryCountChip');
             if (countChip) {
-                countChip.textContent = `${filtered.length} Entri`;
+                countChip.textContent = `${totalItems} Entri`;
             }
 
-            fullBody.innerHTML = filtered.map((row) => `
-                <tr>
-                    <td class="ds-tabular fw-medium">${row.time}</td>
-                    <td class="ds-tabular fw-bold">${row.temp.toFixed(1)}°C</td>
-                    <td class="ds-tabular">${row.hum}%</td>
-                    <td class="ds-tabular">${row.amm} ppm</td>
-                    <td>${getLogBadgeHtml(row.status)}</td>
-                </tr>
-            `).join('');
+            if (pageRows.length === 0) {
+                fullBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Tidak ada data log untuk status ini.</td></tr>';
+                fullMobile.innerHTML = '<div class="ds-mobile-log-card text-center text-muted py-3">Tidak ada data log untuk status ini.</div>';
+            } else {
+                fullBody.innerHTML = buildLogTableRowsHtml(pageRows);
+                fullMobile.innerHTML = buildLogMobileCardsHtml(pageRows);
+            }
 
-            fullMobile.innerHTML = filtered.map((row) => `
-                <div class="ds-mobile-log-card">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                        <span class="ds-xs-text fw-semibold text-muted ds-tabular">${row.time}</span>
-                        ${getLogBadgeHtml(row.status)}
-                    </div>
-                    <div class="row g-2 text-center">
-                        <div class="col-4">
-                            <div class="ds-xs-text text-muted">Suhu</div>
-                            <div class="fw-bold ds-tabular">${row.temp.toFixed(1)}°C</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="ds-xs-text text-muted">Kelembapan</div>
-                            <div class="fw-bold ds-tabular">${row.hum}%</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="ds-xs-text text-muted">Amonia</div>
-                            <div class="fw-bold ds-tabular">${row.amm} ppm</div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+            renderHistoryPagination(totalItems, totalPages);
         }
     }
 
@@ -767,7 +819,7 @@
             amm: state.current.ammonia,
             status: logStatus
         });
-        if (state.logs.length > 20) {
+        if (state.logs.length > 45) {
             state.logs.pop();
         }
 
@@ -828,33 +880,6 @@
             });
         });
 
-        // Toggle Simulation Play/Pause
-        document.querySelectorAll('.js-toggle-simulation').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                state.simulationRunning = !state.simulationRunning;
-
-                document.querySelectorAll('.js-sim-toggle-text').forEach((span) => {
-                    span.textContent = state.simulationRunning ? 'Jeda Simulasi Live' : 'Lanjutkan Simulasi Live';
-                });
-                document.querySelectorAll('.js-sim-toggle-icon').forEach((icon) => {
-                    icon.className = state.simulationRunning
-                        ? 'bi bi-pause-circle me-1 js-sim-toggle-icon'
-                        : 'bi bi-play-circle me-1 js-sim-toggle-icon';
-                });
-
-                if (typeof Swal !== 'undefined') {
-                    Swal.fire({
-                        toast: true,
-                        position: 'top-end',
-                        icon: 'info',
-                        title: state.simulationRunning ? 'Simulasi live dilanjutkan' : 'Simulasi live dijeda',
-                        showConfirmButton: false,
-                        timer: 1800
-                    });
-                }
-            });
-        });
-
         // Ping Device Button
         document.querySelectorAll('.js-ping-device').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -879,23 +904,28 @@
             });
         });
 
-        // Close mobile offcanvas when clicking anchor nav links on the dashboard
-        const mobileOffcanvasEl = document.getElementById('mobileSidebarOffcanvas');
-        if (mobileOffcanvasEl && typeof bootstrap !== 'undefined') {
-            mobileOffcanvasEl.querySelectorAll('a.ds-nav-link').forEach((link) => {
-                link.addEventListener('click', () => {
-                    const instance = bootstrap.Offcanvas.getInstance(mobileOffcanvasEl);
-                    if (instance) {
-                        instance.hide();
-                    }
-                });
+        // Full History Filter, Numeric Pagination & CSV Preview Export
+        const historyFilter = document.getElementById('historyStatusFilter');
+        if (historyFilter) {
+            historyFilter.addEventListener('change', () => {
+                state.historyPage = 1;
+                renderLogs();
             });
         }
 
-        // Full History Filter & CSV Preview Export
-        const historyFilter = document.getElementById('historyStatusFilter');
-        if (historyFilter) {
-            historyFilter.addEventListener('change', renderLogs);
+        const paginationList = document.getElementById('historyPaginationList');
+        if (paginationList) {
+            paginationList.addEventListener('click', (e) => {
+                const pageBtn = e.target.closest('.js-history-page-btn');
+                if (!pageBtn) {
+                    return;
+                }
+                const targetPage = Number(pageBtn.getAttribute('data-page'));
+                if (targetPage >= 1) {
+                    state.historyPage = targetPage;
+                    renderLogs();
+                }
+            });
         }
 
         const exportBtn = document.getElementById('exportCsvPreviewBtn');
