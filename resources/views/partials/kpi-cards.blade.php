@@ -1,6 +1,6 @@
-<div class="row g-3">
+<div class="row g-2 g-sm-3">
     <!-- Card 1: Suhu Inkubator -->
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="ds-kpi-card ds-kpi-card--temp">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div class="ds-kpi-icon-box" aria-hidden="true">
@@ -20,7 +20,7 @@
     </div>
 
     <!-- Card 2: Kelembapan -->
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="ds-kpi-card ds-kpi-card--humidity">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div class="ds-kpi-icon-box" aria-hidden="true">
@@ -40,7 +40,7 @@
     </div>
 
     <!-- Card 3: Gas Amonia MQ-135 -->
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="ds-kpi-card ds-kpi-card--ammonia">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div class="ds-kpi-icon-box" aria-hidden="true">
@@ -60,7 +60,7 @@
     </div>
 
     <!-- Card 4: Status Inkubator -->
-    <div class="col-12 col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="ds-kpi-card ds-kpi-card--status">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div class="ds-kpi-icon-box" aria-hidden="true">
