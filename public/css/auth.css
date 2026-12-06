@@ -121,18 +121,6 @@ body {
     line-height: 1.55;
 }
 
-.ds-auth-feature-item {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    background-color: var(--ds-brown-deep);
-    color: #FFFFFF;
-    padding: 0.62rem 0.85rem;
-    border-radius: 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-}
-
 /* --------------------------------------------------------------------------
    Right Login Form Panel
    -------------------------------------------------------------------------- */
