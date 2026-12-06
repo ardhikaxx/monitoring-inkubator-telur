@@ -12,10 +12,6 @@
                         <p class="ds-panel-subtitle">Pembacaan sensor suhu dan kelembapan ruang inkubator secara berkala</p>
                     </div>
                 </div>
-                <span class="ds-chip ds-chip--orange">
-                    <i class="bi bi-cpu" aria-hidden="true"></i>
-                    <span>Sensor Iklim &middot; Simulasi</span>
-                </span>
             </div>
 
             <div class="row g-3 flex-grow-1">
@@ -89,10 +85,6 @@
                         <p class="ds-panel-subtitle">Deteksi indikasi kualitas udara &amp; gas amonia</p>
                     </div>
                 </div>
-                <span class="ds-chip">
-                    <i class="bi bi-activity" aria-hidden="true"></i>
-                    <span>MQ-135</span>
-                </span>
             </div>
 
             <div class="ds-gauge-box flex-grow-1">
@@ -118,13 +110,6 @@
                         <span>Aman</span>
                     </span>
                 </div>
-            </div>
-
-            <div class="ds-mq-note d-flex align-items-start gap-2">
-                <i class="bi bi-info-circle-fill text-warning mt-1 flex-shrink-0" aria-hidden="true"></i>
-                <span>
-                    Sensor MQ-135 digunakan untuk memantau perubahan kualitas udara dan indikasi gas amonia di dalam inkubator. Nilai ppm bersifat indikatif (data simulasi) dan memerlukan proses kalibrasi untuk pengukuran akurat.
-                </span>
             </div>
         </section>
     </div>
