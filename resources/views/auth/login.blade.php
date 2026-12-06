@@ -71,20 +71,9 @@
                             </svg>
                         </div>
 
-                        <p class="ds-auth-brand-desc mb-4">
+                        <p class="ds-auth-brand-desc mb-0">
                             Pantau dan kelola kondisi inkubator telur bebek dengan lebih mudah melalui satu sistem monitoring terintegrasi.
                         </p>
-
-                        <div class="d-flex flex-column gap-2">
-                            <div class="ds-auth-feature-item">
-                                <i class="bi bi-thermometer-half" aria-hidden="true"></i>
-                                <span>Pemantauan Suhu, Kelembapan &amp; Kualitas Udara</span>
-                            </div>
-                            <div class="ds-auth-feature-item">
-                                <i class="bi bi-shield-lock" aria-hidden="true"></i>
-                                <span>Akses Dashboard Terlindungi PIN 4 Digit</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
